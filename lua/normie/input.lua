@@ -5,6 +5,7 @@
 
 local bar = require("normie.bar")
 local context = require("normie.context")
+local drag = require("normie.drag")
 local scrollbar = require("normie.scrollbar")
 
 local api, fn = vim.api, vim.fn
@@ -33,10 +34,21 @@ function M.setup(opts)
   vim.on_key(function(_, typed)
     typed = multi[typed] or typed
 
-    if typed == left_release then
+    if typed == left_mouse then
+      local pos = fn.getmousepos()
+      M.press_win = pos.winid
+      if opts.drag then
+        drag.on_press(pos)
+      end
+    elseif typed == left_drag then
+      if drag.on_drag(fn.getmousepos()) then
+        return ""
+      end
+    elseif typed == left_release then
       bar.on_release()
-    elseif typed == left_mouse then
-      M.press_win = fn.getmousepos().winid
+      if drag.on_release(fn.getmousepos()) then
+        return ""
+      end
     elseif typed == right_mouse and opts.context_menu then
       return context.on_right_mouse() and "" or nil
     end

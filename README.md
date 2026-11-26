@@ -7,7 +7,8 @@ When you want Vim back, press F2 or click the mode label. The label then shows t
 ## What it adds
 
 - A bar at the bottom, holding the mode label and buttons for a command menu, the file tree, search, code actions, formatting, undo and redo. Buttons that cannot act right now are dimmed, and buttons whose supporting plugin is missing are left out.
-- Open files shown as tabs at the top. Click one to switch to it, and click its cross or middle-click it to close it.
+- Open files shown as tabs at the top. Click one to switch to it, click its cross or middle-click it to close it, and click the plus after the last tab for an empty file. A file with unsaved changes stays open in its tab while you look at another one.
+- Drag a tab, or a file from nvim-tree, over a window to open it there. Dropping it near an edge of the window opens it in a split on that side, and a pink overlay shows where it will land.
 - A right-click menu that changes with what is under the mouse. On a selection it offers Cut, Copy, Paste, Delete and Select all. With a language server attached it adds Go to definition, Find references, Rename symbol and Fix or refactor, plus Show problem on a line with a diagnostic and Open link on a URL.
 - Choices from `vim.ui.select`, such as code actions, open as a menu at the mouse.
 - A scrollbar you can press anywhere to jump and drag to scroll. Dragging never selects text, even when the pointer drifts off the bar.
@@ -56,6 +57,7 @@ require("normie").setup({
   toggle_key = "<F2>",      -- switches Normie and Vim mode; false for none
   shortcuts = true,         -- Ctrl+C, X, V, Z, Y, A and S
   tabs = true,              -- open files as tabs at the top
+  drag = true,              -- drag tabs and tree files into windows and splits
   bar = true,               -- the bottom bar
   context_menu = true,      -- the right-click menu
   ui_select = true,         -- vim.ui.select as a menu at the mouse
@@ -65,7 +67,7 @@ require("normie").setup({
 })
 ```
 
-`setup` turns on the mouse and sets `mousemodel`, `selectmode` and `keymodel` so that dragging selects like it does in other editors. The bar replaces `statusline` and sets `laststatus` to 3, and the tabs replace `tabline`.
+`setup` turns on the mouse and sets `mousemodel`, `selectmode` and `keymodel` so that dragging selects like it does in other editors. The bar replaces `statusline` and sets `laststatus` to 3, and the tabs replace `tabline` and turn on `hidden`.
 
 The colors are highlight groups whose names start with `Normie`, such as `NormieBar`, `NormieModeNormie` or `NormieScrollThumb`, and a color scheme or your own `nvim_set_hl` call can override any of them. `:help normie` lists them all.
 

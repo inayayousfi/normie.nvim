@@ -61,6 +61,12 @@ local function command_menu()
         vim.wo.wrap = not vim.wo.wrap
       end,
     },
+    vim.fn.winnr("$") > 1 and {
+      label = "Close split",
+      run = function()
+        pcall(vim.cmd.close)
+      end,
+    } or nil,
     {
       label = "Close file",
       run = function()

@@ -48,7 +48,11 @@ toggle_key          (default "<F2>") Key that switches Normie and Vim mode,
 shortcuts           (default true) Ctrl+C, Ctrl+X and Ctrl+V copy, cut and
                     paste with the system clipboard. Ctrl+Z, Ctrl+Y, Ctrl+A
                     and Ctrl+S undo, redo, select everything and save.
-tabs                (default true) Open files as tabs at the top.
+tabs                (default true) Open files as tabs at the top. Sets
+                    'hidden', so a file with unsaved changes stays open.
+drag                (default true) Drag a tab or an nvim-tree file over a
+                    window to open it there or in a split, see
+                    |normie-mouse|.
 bar                 (default true) The bar at the bottom.
 context_menu        (default true) The right-click menu.
 ui_select           (default true) |vim.ui.select()| opens a menu at the
@@ -66,12 +70,21 @@ MOUSE                                                           *normie-mouse*
 Bar ~
 The bar holds the mode label, the buttons Menu, Files, Search, Fix (code
 actions), Format, Undo and Redo, then the file name and the cursor
-position. A button acts when the mouse button comes back up. Buttons that
+position. The Menu button also offers Close split when there are several
+windows. A button acts when the mouse button comes back up. Buttons that
 cannot act are dimmed, and buttons whose plugin is missing are left out.
 
 Tabs ~
 A click on a tab switches to its file. The cross or a middle click closes
-it, after saving it.
+it, after saving it. A file that cannot be saved, such as one without a
+name, asks whether to close it without saving. The plus after the last tab
+opens an empty file.
+
+Drag and drop ~
+Press on a tab or on a file in nvim-tree, drag it over a window and
+release. Releasing in the outer quarter of the window opens the file in a
+split on that side; releasing in its center opens it in that window. While
+dragging, an overlay shows where the file will go.
 
 Right-click menu ~
 The menu is built at each right-click. A right-click inside a selection
@@ -137,6 +150,8 @@ NormieTab           A tab.
 NormieTabCurrent    The current file's tab.
 NormieTabClose      The cross of the current file's tab.
 NormieTabFill       The rest of the tab line.
+NormieTabNew        The plus after the last tab.
+NormieDropZone      The overlay shown while dragging.
 NormieScrollTrack   The scrollbar track. satellite.nvim's
                     SatelliteBackground links to it.
 NormieScrollThumb   The scrollbar thumb. satellite.nvim's SatelliteBar

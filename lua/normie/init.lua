@@ -20,6 +20,8 @@ local colors = {
   NormieTabCurrent = { fg = "#ffffff", bg = "#2a0016", bold = true },
   NormieTabClose = { fg = "#ff4ead", bg = "#2a0016" },
   NormieTabFill = { bg = "#0a0a0a" },
+  NormieTabNew = { fg = "#ff4ead", bg = "#121212", bold = true },
+  NormieDropZone = { bg = "#ff4ead" },
   NormieScrollTrack = { bg = "#262626" },
   NormieScrollThumb = { bg = "#d9439a" },
 }
@@ -62,6 +64,7 @@ function M.setup(opts)
     tabline = tabs.render,
     open_tab = tabs.open,
     close_tab = tabs.close,
+    new_tab = tabs.new,
   }
 
   require("normie.mode").setup(opts)

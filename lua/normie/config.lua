@@ -7,8 +7,12 @@ M.defaults = {
   toggle_key = "<F2>",
   -- Ctrl+C, Ctrl+X, Ctrl+V, Ctrl+Z, Ctrl+Y, Ctrl+A and Ctrl+S.
   shortcuts = true,
-  -- Open files as clickable tabs at the top.
+  -- Open files as clickable tabs at the top. Also turns on 'hidden', so
+  -- unsaved files stay open in their tab.
   tabs = true,
+  -- Drag a tab or an nvim-tree file over a window to open it there or in a
+  -- split beside it.
+  drag = true,
   -- Clickable bar at the bottom with the mode label and buttons.
   bar = true,
   -- Right-click menu built from what lies under the mouse.
