@@ -1,0 +1,145 @@
+*normie.txt*  Use Neovim with the mouse, like a desktop editor
+
+==============================================================================
+CONTENTS                                                     *normie-contents*
+
+  Normie mode ............................................ |normie-mode|
+  Setup .................................................. |normie-setup|
+  Options ................................................ |normie-options|
+  Mouse .................................................. |normie-mouse|
+  Other plugins .......................................... |normie-plugins|
+  Colors ................................................. |normie-colors|
+
+==============================================================================
+NORMIE MODE                                                      *normie-mode*
+
+In Normie mode, file buffers stay in insert mode, so typing always types.
+A click places the cursor, dragging or Shift with the arrow keys selects,
+and typing replaces the selection. Escape only closes the completion menu.
+Read-only buffers, such as file trees, leave insert mode, because their
+clicks are normal-mode mappings.
+
+Vim mode is plain Neovim. The mode label at the left of the bar shows the
+current Vim mode. F2, a click on the label, the Menu button or |:Normie|
+switches between the two.
+
+                                                                     *:Normie*
+:Normie                 Switch between Normie mode and Vim mode.
+
+==============================================================================
+SETUP                                                           *normie-setup*
+
+>lua
+    require("normie").setup({})
+<
+Call it after the plugins listed in |normie-plugins| have been set up.
+
+`setup` sets 'mouse' to "a", 'mousemodel' to "popup_setpos", 'selectmode'
+to "mouse,key" and 'keymodel' to "startsel,stopsel". The bar sets
+'statusline', 'laststatus' to 3 and 'showmode' off. The tabs set 'tabline'
+and 'showtabline' to 2.
+
+==============================================================================
+OPTIONS                                                       *normie-options*
+
+start_in_normie     (default true) Start in Normie mode.
+toggle_key          (default "<F2>") Key that switches Normie and Vim mode,
+                    in Normal, Insert and Visual mode. false for none.
+shortcuts           (default true) Ctrl+C, Ctrl+X and Ctrl+V copy, cut and
+                    paste with the system clipboard. Ctrl+Z, Ctrl+Y, Ctrl+A
+                    and Ctrl+S undo, redo, select everything and save.
+tabs                (default true) Open files as tabs at the top.
+bar                 (default true) The bar at the bottom.
+context_menu        (default true) The right-click menu.
+ui_select           (default true) |vim.ui.select()| opens a menu at the
+                    mouse.
+scrollbar           (default true) The scrollbar.
+format_on_leave     (default false) Format and save a modified file when
+                    leaving it or when Neovim loses focus.
+integrations        (default { nvim_tree = true, fff = true }) Mouse
+                    behavior inside nvim-tree and fff.nvim, see
+                    |normie-plugins|.
+
+==============================================================================
+MOUSE                                                           *normie-mouse*
+
+Bar ~
+The bar holds the mode label, the buttons Menu, Files, Search, Fix (code
+actions), Format, Undo and Redo, then the file name and the cursor
+position. A button acts when the mouse button comes back up. Buttons that
+cannot act are dimmed, and buttons whose plugin is missing are left out.
+
+Tabs ~
+A click on a tab switches to its file. The cross or a middle click closes
+it, after saving it.
+
+Right-click menu ~
+The menu is built at each right-click. A right-click inside a selection
+keeps it; elsewhere it places the cursor first. Entries: Open link on a
+URL; Go to definition, Find references, Rename symbol and Fix or refactor
+with a language server; Show problem on a line with a diagnostic; Cut,
+Copy and Delete on a selection; Paste and Select all always.
+
+The menu replaces Neovim's PopUp menu, whose entries cannot act on a
+selection made while typing: Neovim runs the Insert-mode version of a
+PopUp entry, and keeps that version separately.
+
+Scrollbar ~
+A press on the scrollbar, or one column left of it, jumps there, and
+dragging scrolls until the release. Double clicks on it count as presses.
+
+Mappings ~
+normie.nvim watches mouse keys with |vim.on_key()| instead of mapping
+<LeftMouse> or <RightMouse>. In Select mode a mapping on a mouse button
+ends the selection, and popup menus read clicks through mappings, so such
+mappings break selections and menus. For the same reason it removes the
+<LeftMouse> mappings of satellite.nvim.
+
+Ctrl+click goes to the definition under the mouse when a language server
+is attached.
+
+==============================================================================
+OTHER PLUGINS                                                 *normie-plugins*
+
+normie.nvim works alone and uses these plugins when they are installed:
+
+satellite.nvim      Draws the scrollbar, with marks for diagnostics, Git
+                    changes and search matches. Without it, normie.nvim
+                    draws a plain scrollbar.
+nvim-tree.lua       The Files button. A single click opens the file or
+                    folder under the mouse. Without it, the Files button
+                    opens |:Lexplore| when netrw is loaded, and is left out
+                    otherwise.
+fff.nvim, telescope.nvim, fzf-lua, snacks.nvim
+                    The Search button, using the first one found. A double
+                    click on an fff.nvim result opens it at the matched line.
+                    Without any of them, the button is left out.
+conform.nvim        The Format button. Without it, the language server
+                    formats when it can.
+blink.cmp           Escape closes its completion menu.
+
+==============================================================================
+COLORS                                                         *normie-colors*
+
+The highlight groups are defined with `default`, so a color scheme or
+|nvim_set_hl()| can override them.
+
+NormieBar           The bar.
+NormieButton        A button that can act.
+NormieButtonOff     A dimmed button.
+NormieModeNormie    The label in Normie mode.
+NormieModeNormal    The label in Normal mode.
+NormieModeInsert    The label in Insert and Terminal mode.
+NormieModeVisual    The label in Visual and Select mode.
+NormieModeReplace   The label in Replace mode.
+NormieModeCommand   The label in Command-line mode.
+NormieTab           A tab.
+NormieTabCurrent    The current file's tab.
+NormieTabClose      The cross of the current file's tab.
+NormieTabFill       The rest of the tab line.
+NormieScrollTrack   The scrollbar track. satellite.nvim's
+                    SatelliteBackground links to it.
+NormieScrollThumb   The scrollbar thumb. satellite.nvim's SatelliteBar
+                    links to it.
+
+ vim:tw=78:ts=8:ft=help:norl:
