@@ -5,7 +5,6 @@
 local actions = require("normie.actions")
 local menu = require("normie.menu")
 local mode = require("normie.mode")
-local tabs = require("normie.tabs")
 
 local api = vim.api
 local M = {}
@@ -37,7 +36,14 @@ local function mode_label()
   return ("%%#%s# \u{e62b} %s "):format(entry[2], entry[1])
 end
 
+local function split(command)
+  return function()
+    vim.cmd(command)
+  end
+end
+
 local function command_menu()
+  local autosave = actions.autosave_running()
   menu.open({
     {
       label = "Type a command…",
@@ -51,28 +57,28 @@ local function command_menu()
         vim.cmd("silent! update")
       end,
     },
-    {
-      label = mode.vim_mode and "Back to Normie mode" or "Switch to Vim mode",
-      run = mode.toggle,
-    },
+    autosave ~= nil and {
+      label = autosave and "Stop saving automatically" or "Save automatically",
+      run = actions.toggle_autosave,
+    } or nil,
     {
       label = vim.wo.wrap and "Stop wrapping lines" or "Wrap long lines",
       run = function()
         vim.wo.wrap = not vim.wo.wrap
       end,
     },
+    { label = "Split right", run = split("rightbelow vsplit") },
+    { label = "Split down", run = split("rightbelow split") },
     vim.fn.winnr("$") > 1 and {
       label = "Close split",
       run = function()
         pcall(vim.cmd.close)
       end,
     } or nil,
-    {
-      label = "Close file",
-      run = function()
-        tabs.close(api.nvim_get_current_buf())
-      end,
-    },
+    vim.fn.exists(":Mason") == 2 and {
+      label = "Language tools (Mason)",
+      run = split("Mason"),
+    } or nil,
     {
       label = "Quit",
       run = function()

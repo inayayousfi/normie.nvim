@@ -46,6 +46,8 @@ normie.nvim works on its own, and it uses these plugins when they are installed:
 | [fff.nvim](https://github.com/dmtrKovalenko/fff.nvim), telescope.nvim, fzf-lua or snacks.nvim | the Search button | no Search button |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | the Format button | the language server formats |
 | [blink.cmp](https://github.com/Saghen/blink.cmp) | Escape closes its menu | |
+| [auto-save.nvim](https://github.com/Pocco81/auto-save.nvim) | the Menu button turns automatic saving on and off | |
+| [mason.nvim](https://github.com/mason-org/mason.nvim) | the Menu button opens Mason | |
 
 ## Options
 
@@ -67,7 +69,7 @@ require("normie").setup({
 })
 ```
 
-`setup` turns on the mouse and sets `mousemodel`, `selectmode` and `keymodel` so that dragging selects like it does in other editors. The bar replaces `statusline` and sets `laststatus` to 3, and the tabs replace `tabline` and turn on `hidden`.
+`setup` turns on the mouse and sets `mousemodel`, `selectmode` and `keymodel` so that dragging selects like it does in other editors. It also gives menus a rounded border through `pumborder` when that option is empty. The bar replaces `statusline` and sets `laststatus` to 3, and the tabs replace `tabline` and turn on `hidden`.
 
 The colors are highlight groups whose names start with `Normie`, such as `NormieBar`, `NormieModeNormie` or `NormieScrollThumb`, and a color scheme or your own `nvim_set_hl` call can override any of them. `:help normie` lists them all.
 

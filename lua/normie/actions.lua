@@ -132,6 +132,24 @@ function M.can_redo()
   return tree.seq_cur < tree.seq_last
 end
 
+-- Whether auto-save.nvim saves on its own: true or false, or nil when it is
+-- not installed. It keeps its state private, so this reads whether its
+-- autocommands exist.
+function M.autosave_running()
+  if not module("auto-save") then
+    return nil
+  end
+  local ok, cmds = pcall(vim.api.nvim_get_autocmds, { group = "AutoSave" })
+  return ok and #cmds > 0
+end
+
+function M.toggle_autosave()
+  local autosave = module("auto-save")
+  if autosave then
+    autosave.toggle()
+  end
+end
+
 -- Closes the completion menu of blink.cmp when it is installed.
 function M.hide_completion()
   local blink = module("blink.cmp")

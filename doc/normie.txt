@@ -70,8 +70,10 @@ MOUSE                                                           *normie-mouse*
 Bar ~
 The bar holds the mode label, the buttons Menu, Files, Search, Fix (code
 actions), Format, Undo and Redo, then the file name and the cursor
-position. The Menu button also offers Close split when there are several
-windows. A button acts when the mouse button comes back up. Buttons that
+position. The Menu button offers a command line, Save, line wrapping,
+Split right, Split down, Close split when there are several windows, and
+Quit. With auto-save.nvim it can turn automatic saving on and off, and with
+mason.nvim it opens Mason. A button acts when the mouse button comes back up. Buttons that
 cannot act are dimmed, and buttons whose plugin is missing are left out.
 
 Tabs ~
@@ -137,7 +139,8 @@ COLORS                                                         *normie-colors*
 The highlight groups are defined with `default`, so a color scheme or
 |nvim_set_hl()| can override them.
 
-NormieBar           The bar.
+NormieBar           The bar. It has no background, so the buttons seem to
+                    float.
 NormieButton        A button that can act.
 NormieButtonOff     A dimmed button.
 NormieModeNormie    The label in Normie mode.
@@ -151,6 +154,9 @@ NormieTabCurrent    The current file's tab.
 NormieTabClose      The cross of the current file's tab.
 NormieTabFill       The rest of the tab line.
 NormieTabNew        The plus after the last tab.
+NormieMenuBorder    The border of the menus. normie.nvim sets 'pumborder'
+                    to "rounded" when it is empty, and links PmenuBorder
+                    here unless the color scheme sets it.
 NormieDropZone      The overlay shown while dragging.
 NormieScrollTrack   The scrollbar track. satellite.nvim's
                     SatelliteBackground links to it.

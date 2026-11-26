@@ -28,10 +28,32 @@ for _, n in ipairs({ "2", "3", "4" }) do
   multi[key("<" .. n .. "-LeftRelease>")] = left_release
 end
 
+-- The typed keys can carry, in front of the mouse key, keys typed earlier
+-- that Neovim had not reported yet, such as the "<Cmd>…<CR>" of a menu
+-- entry. Only the mouse key at the end counts. A double click is a 6-byte
+-- key, a modifier code then the click, so the longer match is tried first.
+local function known(k)
+  return multi[k] or k == left_mouse or k == left_drag or k == left_release or k == right_mouse
+end
+
+local function last_mouse_key(typed)
+  local long = typed:sub(-6)
+  if #long == 6 and multi[long] then
+    return long
+  end
+  local short = typed:sub(-3)
+  -- A modifier code right before it makes it another key, such as Ctrl+click.
+  if #typed > 3 and known(short) and typed:sub(-6, -5) ~= "\128\252" then
+    return short
+  end
+  return typed
+end
+
 function M.setup(opts)
   local drag_win
 
   vim.on_key(function(_, typed)
+    typed = last_mouse_key(typed)
     typed = multi[typed] or typed
 
     if typed == left_mouse then
